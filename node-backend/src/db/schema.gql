@@ -1,0 +1,76 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type BankTransactionModel {
+  amount: Float!
+  currency: String!
+  description: String
+  externalId: String!
+  id: Int!
+  postedAt: DateTime!
+  tenantId: Int!
+}
+
+input CreateInvoiceInput {
+  amount: Float!
+  currency: String
+  description: String
+  invoiceDate: DateTime
+  invoiceNumber: String
+  status: String
+  vendorId: Int
+}
+
+input CreateTenantInput {
+  name: String!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+input ImportBankTransactionInput {
+  amount: Float!
+  currency: String
+  description: String
+  externalId: String!
+  postedAt: DateTime!
+}
+
+type InvoiceModel {
+  amount: Float!
+  currency: String
+  deletedAt: DateTime
+  description: String
+  id: Int!
+  invoiceDate: DateTime
+  invoiceNumber: String
+  status: String!
+  tenantId: Int!
+  vendorId: Int
+}
+
+type Mutation {
+  confirmMatch(matchId: Int!, tenantId: Int!): String!
+  createInvoice(input: CreateInvoiceInput!, tenantId: Int!): InvoiceModel!
+  createTenant(input: CreateTenantInput!): TenantModel!
+  deleteInvoice(invoiceId: Int!, tenantId: Int!): InvoiceModel
+  importBankTransactions(idempotencyKey: String!, input: [ImportBankTransactionInput!]!, tenantId: Int!): [BankTransactionModel!]!
+  reconcileMutation(tenantId: Int!): String!
+}
+
+type Query {
+  bankTransactions(limit: Int, offset: Int, tenantId: Int!): [BankTransactionModel!]!
+  explainReconciliation(invoiceId: Int!, tenantId: Int!, transactionId: Int!): String!
+  invoices(limit: Int, offset: Int, status: String, tenantId: Int!, vendorId: Int): [InvoiceModel!]!
+  matchCandidates(status: String, tenantId: Int!): String!
+  reconcile(tenantId: Int!): String!
+  tenants: [TenantModel!]!
+}
+
+type TenantModel {
+  id: Int!
+  name: String!
+}

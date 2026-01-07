@@ -1,0 +1,9 @@
+AMOUNT_MATCH_SCORE=60.0 # in %
+AMOUNT_MATCH_TOLERANCE=5 # in points e.g +- $5
+DATE_MATCH_SCORE=20.0 # in %
+DATE_MATCH_WINDOW=7 # in days
+DESCRIPTION_MATCH_SCORE=20.0 # in %
+CANDIDATE_MATCH_THRESHOLD=50 # minimum % match
+OPENAI_API_KEY=
+OPENAI_MODEL=gpt-3.5-turbo
+DATABASE_URL=postgresql://paulenokels:achethegreat@localhost:5432/flow_db

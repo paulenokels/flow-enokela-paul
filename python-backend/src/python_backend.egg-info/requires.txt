@@ -1,0 +1,6 @@
+psycopg2-binary
+sqlalchemy
+strawberry-graphql[cli]
+python-dotenv
+OpenAI
+pytest

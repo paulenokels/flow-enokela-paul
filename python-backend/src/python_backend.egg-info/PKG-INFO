@@ -1,0 +1,10 @@
+Metadata-Version: 2.4
+Name: python_backend
+Version: 0.1.0
+Requires-Python: >=3.13
+Requires-Dist: psycopg2-binary
+Requires-Dist: sqlalchemy
+Requires-Dist: strawberry-graphql[cli]
+Requires-Dist: python-dotenv
+Requires-Dist: OpenAI
+Requires-Dist: pytest
