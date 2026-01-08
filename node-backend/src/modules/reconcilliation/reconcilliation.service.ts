@@ -126,11 +126,7 @@ export class ReconcilliationService {
       }
 
       const candidates = result.data?.scoreCandidates || [];
-
-      return {
-        tenantId,
-        matches: candidates,
-      };
+      return candidates;
     } catch (error) {
       throw error;
     }
@@ -188,29 +184,6 @@ export class ReconcilliationService {
       });
 
       return updated;
-    } catch (error) {
-      throw error;
-    }
-  }
-
-  public async getMatchCandidates(
-    tenantId: number,
-    filters?: { status?: string },
-  ): Promise<MatchedCandidate[]> {
-    try {
-      const conds: any[] = [eq(matchedCandidatesTable.tenantId, tenantId)];
-      if (filters?.status)
-        conds.push(
-          eq(
-            matchedCandidatesTable.status,
-            filters.status as MatchedCandidateStatus,
-          ),
-        );
-      return await this.db
-        .select()
-        .from(matchedCandidatesTable)
-        .where(and(...conds))
-        .execute();
     } catch (error) {
       throw error;
     }

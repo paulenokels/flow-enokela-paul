@@ -1,7 +1,7 @@
 import { Resolver, Query, Args, Int, Mutation } from '@nestjs/graphql';
 import { ReconcilliationService } from './reconcilliation.service';
-import { MatchedCandidateStatus } from 'src/db/schemas/matchedCandidates.schema';
-import { SuccessResponse, ErrorResponse } from 'src/common/generic.response';
+import { MatchCandidateModel } from './models/match-candidate.model';
+import { ConfirmedMatchModel } from './models/confirmed-match.model';
 
 @Resolver()
 export class ReconcilliationResolver {
@@ -23,53 +23,22 @@ export class ReconcilliationResolver {
       );
       return result;
     } catch (error) {
-      return ErrorResponse.toJson(
-        error.message || 'Failed to explain reconciliation',
-      );
+      return 'Failed to explain reconciliation';
     }
   }
 
-  @Query(() => String, { name: 'reconcile' })
+  @Mutation(() => [MatchCandidateModel])
   async reconcile(@Args('tenantId', { type: () => Int }) tenantId: number) {
     try {
       const result = await this.reconcilliationService.reconcile(tenantId);
+      console.log('result', result);
       return result;
     } catch (error) {
-      return ErrorResponse.toJson(error.message || 'Failed to reconcile');
+      return 'Failed to reconcile';
     }
   }
 
-  @Query(() => String, { name: 'matchCandidates' })
-  async matchCandidates(
-    @Args('tenantId', { type: () => Int }) tenantId: number,
-    @Args('status', { type: () => String, nullable: true }) status?: string,
-  ) {
-    try {
-      const result = await this.reconcilliationService.getMatchCandidates(
-        tenantId,
-        { status },
-      );
-      return result;
-    } catch (error) {
-      return ErrorResponse.toJson(
-        error.message || 'Failed to fetch match candidates',
-      );
-    }
-  }
-
-  @Mutation(() => String, { name: 'reconcileMutation' })
-  async reconcileMutation(
-    @Args('tenantId', { type: () => Int }) tenantId: number,
-  ) {
-    try {
-      const result = await this.reconcilliationService.reconcile(tenantId);
-      return result;
-    } catch (error) {
-      return ErrorResponse.toJson(error.message || 'Failed to reconcile');
-    }
-  }
-
-  @Mutation(() => String, { name: 'confirmMatch' })
+  @Mutation(() => ConfirmedMatchModel, { name: 'confirmMatch' })
   async confirmMatch(
     @Args('tenantId', { type: () => Int }) tenantId: number,
     @Args('matchId', { type: () => Int }) matchId: number,
@@ -81,7 +50,7 @@ export class ReconcilliationResolver {
       );
       return result;
     } catch (error) {
-      return ErrorResponse.toJson(error.message || 'Failed to confirm match');
+      return 'Failed to confirm match';
     }
   }
 }

@@ -2,11 +2,11 @@ import { InputType, Field, Float } from '@nestjs/graphql';
 
 @InputType()
 export class ImportBankTransactionInput {
-  @Field()
-  externalId: string;
+  @Field({ nullable: true })
+  externalId?: string;
 
-  @Field()
-  postedAt: Date;
+  @Field({ nullable: true })
+  postedAt?: Date;
 
   @Field(() => Float)
   amount: number;

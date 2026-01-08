@@ -2,7 +2,6 @@ import { Resolver, Query, Mutation, Args } from '@nestjs/graphql';
 import { TenantsService } from './tenants.service';
 import { TenantModel } from './models/tenant.model';
 import { CreateTenantInput } from './inputs/create-tenant.input';
-import { SuccessResponse, ErrorResponse } from 'src/common/generic.response';
 
 @Resolver(() => TenantModel)
 export class TenantsResolver {
@@ -14,7 +13,7 @@ export class TenantsResolver {
       const result = await this.tenantsService.getTenants();
       return result;
     } catch (error) {
-      return ErrorResponse.toJson(error.message || 'Failed to fetch tenants');
+      return 'Failed to fetch tenants';
     }
   }
 
@@ -24,7 +23,7 @@ export class TenantsResolver {
       const result = await this.tenantsService.createTenant(input as any);
       return result;
     } catch (error) {
-      return ErrorResponse.toJson(error.message || 'Failed to create tenant');
+      return 'Failed to create tenant';
     }
   }
 }

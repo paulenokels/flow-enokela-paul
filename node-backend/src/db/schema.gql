@@ -12,6 +12,15 @@ type BankTransactionModel {
   tenantId: Int!
 }
 
+type ConfirmedMatchModel {
+  bankTransactionId: Int!
+  id: Int!
+  invoiceId: Int!
+  score: Float!
+  status: String!
+  tenantId: Int!
+}
+
 input CreateInvoiceInput {
   amount: Float!
   currency: String
@@ -35,8 +44,8 @@ input ImportBankTransactionInput {
   amount: Float!
   currency: String
   description: String
-  externalId: String!
-  postedAt: DateTime!
+  externalId: String
+  postedAt: DateTime
 }
 
 type InvoiceModel {
@@ -52,21 +61,27 @@ type InvoiceModel {
   vendorId: Int
 }
 
+type MatchCandidateModel {
+  bankTransactionId: Int!
+  id: Int!
+  invoiceId: Int!
+  score: Float!
+  tenantId: Int!
+}
+
 type Mutation {
-  confirmMatch(matchId: Int!, tenantId: Int!): String!
+  confirmMatch(matchId: Int!, tenantId: Int!): ConfirmedMatchModel!
   createInvoice(input: CreateInvoiceInput!, tenantId: Int!): InvoiceModel!
   createTenant(input: CreateTenantInput!): TenantModel!
-  deleteInvoice(invoiceId: Int!, tenantId: Int!): InvoiceModel
+  deleteInvoice(invoiceId: Int!, tenantId: Int!): InvoiceModel!
   importBankTransactions(idempotencyKey: String!, input: [ImportBankTransactionInput!]!, tenantId: Int!): [BankTransactionModel!]!
-  reconcileMutation(tenantId: Int!): String!
+  reconcile(tenantId: Int!): [MatchCandidateModel!]!
 }
 
 type Query {
   bankTransactions(limit: Int, offset: Int, tenantId: Int!): [BankTransactionModel!]!
   explainReconciliation(invoiceId: Int!, tenantId: Int!, transactionId: Int!): String!
   invoices(limit: Int, offset: Int, status: String, tenantId: Int!, vendorId: Int): [InvoiceModel!]!
-  matchCandidates(status: String, tenantId: Int!): String!
-  reconcile(tenantId: Int!): String!
   tenants: [TenantModel!]!
 }
 

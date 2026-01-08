@@ -3,7 +3,6 @@ import { InvoicesService } from './invoices.service';
 import { InvoiceModel } from './models/invoice.model';
 import { QueryInvoicesDto } from './dtos/query-invoices.dto';
 import { CreateInvoiceInput } from './inputs/create-invoice.input';
-import { SuccessResponse, ErrorResponse } from 'src/common/generic.response';
 import * as schemas from 'src/db/schemas';
 
 @Resolver(() => InvoiceModel)
@@ -45,11 +44,11 @@ export class InvoicesResolver {
       );
       return result;
     } catch (error) {
-      return ErrorResponse.toJson(error.message || 'Failed to create invoice');
+      return 'Failed to create invoice';
     }
   }
 
-  @Mutation(() => InvoiceModel, { nullable: true })
+  @Mutation(() => InvoiceModel)
   async deleteInvoice(
     @Args('tenantId', { type: () => Int }) tenantId: number,
     @Args('invoiceId', { type: () => Int }) invoiceId: number,
@@ -58,7 +57,7 @@ export class InvoicesResolver {
       const result = await this.invoicesService.deleteInvoice(invoiceId);
       return result;
     } catch (error) {
-      return ErrorResponse.toJson(error.message || 'Failed to delete invoice');
+      return 'Failed to delete invoice';
     }
   }
 }
